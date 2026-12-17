@@ -5,8 +5,8 @@ import { User } from "@/models/User";
 
 const secret = () => new TextEncoder().encode(env("JWT_SECRET"));
 
-export function createToken(userId: string) {
-  return new SignJWT({})
+export function createToken(userId: string, version = 0) {
+  return new SignJWT({ v: version })
     .setProtectedHeader({ alg: "HS256" })
     .setSubject(userId)
     .setIssuedAt()
@@ -18,11 +18,12 @@ export async function requireUser(req: Request) {
   const token = req.headers.get("authorization")?.match(/^Bearer (.+)$/)?.[1];
   if (!token) throw new ApiError(401, "Login required");
   const key = secret();
-  const userId = await jwtVerify(token, key, { algorithms: ["HS256"] })
-    .then((result) => result.payload.sub)
+  const payload = await jwtVerify(token, key, { algorithms: ["HS256"] })
+    .then((result) => result.payload)
     .catch(() => undefined);
-  const user = userId ? await User.findById(userId) : null;
-  if (!user) throw new ApiError(401, "Session expired, please log in again");
+  const user = payload?.sub ? await User.findById(payload.sub) : null;
+  // Tokens made before versions existed count as version 0.
+  if (!user || (typeof payload?.v === "number" ? payload.v : 0) !== (user.tokenVersion ?? 0)) throw new ApiError(401, "Session expired, please log in again");
   return user;
 }
 

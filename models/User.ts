@@ -6,6 +6,7 @@ export interface UserDoc {
   email: string;
   passwordHash: string;
   role: "user" | "admin";
+  tokenVersion: number;
   favorites: Types.ObjectId[];
 }
 
@@ -15,6 +16,8 @@ const schema = new Schema<UserDoc>(
     email: { type: String, required: true, unique: true, lowercase: true },
     passwordHash: { type: String, required: true },
     role: { type: String, enum: ["user", "admin"], default: "user" },
+    // Raising this number cancels every login token issued before (password reset, "log out everywhere").
+    tokenVersion: { type: Number, default: 0 },
     favorites: [{ type: Schema.Types.ObjectId, ref: "Book" }],
   },
   { timestamps: true }

@@ -26,7 +26,8 @@ function s3() {
   return client;
 }
 
-export const URL_TTL = 6 * 60 * 60; // seconds
+// Short, so a copied link stops working soon. The app asks for fresh links before these run out.
+export const URL_TTL = 2 * 60 * 60; // seconds
 
 export const signedGetUrl = (key: string) =>
   getSignedUrl(s3(), new GetObjectCommand({ Bucket: env("TIGRIS_BUCKET"), Key: key }), {
