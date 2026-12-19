@@ -35,6 +35,7 @@ export async function toBook(book: BookDoc, progress?: BookProgress | null) {
     author: book.author,
     description: book.description,
     category: book.category,
+    language: book.language ?? "",
     durationSec: book.durationSec,
     sizeBytes: book.sizeBytes,
     coverKey: book.coverKey,

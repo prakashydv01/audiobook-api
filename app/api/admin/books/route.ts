@@ -7,6 +7,7 @@ import { notifyNewBook } from "@/lib/push";
 import { UPLOADS } from "@/lib/limits";
 import { deleteObject, headObject } from "@/lib/storage";
 import { inChunks } from "@/lib/util";
+import { LANGUAGE_CODES } from "@/lib/languages";
 import { Book } from "@/models/Book";
 
 const schema = z.object({
@@ -14,6 +15,7 @@ const schema = z.object({
   author: z.string().trim().min(1).max(120),
   description: z.string().max(3000).default(""),
   category: z.string().trim().min(1).max(40).default("General"),
+  language: z.enum(LANGUAGE_CODES).optional(),
   coverKey: z.string().regex(/^covers\/[\w-]+\.(jpg|png|webp)$/),
   notify: z.boolean().default(false),
   chapters: z
@@ -54,6 +56,7 @@ export const POST = handler(async (req) => {
     author: data.author,
     description: data.description,
     category: data.category,
+    language: data.language ?? "",
     coverKey: data.coverKey,
     coverBytes,
     audioKey: chapters[0].audioKey,

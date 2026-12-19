@@ -1,10 +1,11 @@
 "use client";
 
 import { useCallback, useEffect, useState, type FormEvent } from "react";
+import { LANGUAGES, languageLabel } from "@/lib/languages";
 import styles from "./admin.module.css";
 
 type Book = {
-  id: string; title: string; author: string; description: string; category: string;
+  id: string; title: string; author: string; description: string; category: string; language: string;
   durationSec: number; coverUrl: string; chapters: { title: string; durationSec: number }[];
 };
 type Usage = {
@@ -139,6 +140,7 @@ function EditBook({
         title: form.get("title"),
         author: form.get("author"),
         category: form.get("category"),
+        language: form.get("language"),
         description: form.get("description"),
         chapterTitles: titles,
         coverKey,
@@ -157,6 +159,13 @@ function EditBook({
       <label>Title<input name="title" defaultValue={book.title} maxLength={200} required /></label>
       <label>Author<input name="author" defaultValue={book.author} maxLength={120} required /></label>
       <label>Category<input name="category" defaultValue={book.category} maxLength={40} required /></label>
+      <label>
+        Language
+        <select name="language" defaultValue={book.language ?? ""}>
+          <option value="">Not set</option>
+          {LANGUAGES.map((l) => <option key={l.code} value={l.code}>{l.label}</option>)}
+        </select>
+      </label>
       <label>Description<textarea name="description" defaultValue={book.description} rows={3} maxLength={3000} /></label>
       {titles.length > 1 && (
         <fieldset>
@@ -342,6 +351,7 @@ export default function AdminPage() {
         title: form.get("title"),
         author: form.get("author"),
         category: String(form.get("category")).trim() || "General",
+        language: form.get("language"),
         description: form.get("description"),
         coverKey,
         notify: form.get("notify") === "on",
@@ -419,7 +429,7 @@ export default function AdminPage() {
   return (
     <main className={styles.page}>
       <header className={styles.header}>
-        <h1>Audiobooks</h1>
+        <h1>Vozra</h1>
         <button className={styles.plain} onClick={logout}>Log out</button>
       </header>
 
@@ -521,6 +531,12 @@ export default function AdminPage() {
         </label>
         <label>Author<input name="author" maxLength={120} required /></label>
         <label>Category<input name="category" maxLength={40} placeholder="General" /></label>
+        <label>
+          Language
+          <select name="language" defaultValue="ne">
+            {LANGUAGES.map((l) => <option key={l.code} value={l.code}>{l.label}</option>)}
+          </select>
+        </label>
         <label>Description<textarea name="description" rows={3} maxLength={3000} /></label>
         <label>
           <input type="checkbox" name="notify" defaultChecked />
@@ -542,7 +558,7 @@ export default function AdminPage() {
               <div>
                 <strong>{book.title}</strong>
                 <small>
-                  {book.author} · {book.category} · {clock(book.durationSec)}
+                  {book.author} · {book.category}{book.language ? ` · ${languageLabel(book.language)}` : ""} · {clock(book.durationSec)}
                   {book.chapters.length > 1 ? ` · ${book.chapters.length} chapters` : ""}
                 </small>
               </div>

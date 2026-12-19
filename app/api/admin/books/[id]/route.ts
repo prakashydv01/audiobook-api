@@ -3,6 +3,7 @@ import { z } from "zod";
 import { ApiError, body, handler, json, objectId } from "@/lib/http";
 import { requireAdmin } from "@/lib/auth";
 import { chaptersOf, toBook } from "@/lib/books";
+import { LANGUAGE_CODES } from "@/lib/languages";
 import { UPLOADS } from "@/lib/limits";
 import { notifyNewChapters } from "@/lib/push";
 import { deleteObject, headObject } from "@/lib/storage";
@@ -19,6 +20,7 @@ const patchSchema = z.object({
   author: z.string().trim().min(1).max(120).optional(),
   description: z.string().max(3000).optional(),
   category: z.string().trim().min(1).max(40).optional(),
+  language: z.enum([...LANGUAGE_CODES, ""]).optional(),
   coverKey: z.string().regex(/^covers\/[\w-]+\.(jpg|png|webp)$/).optional(),
   chapterTitles: z.array(z.string().trim().min(1).max(200)).max(200).optional(),
   // New chapters are added after the existing ones, so a book can be finished over several days.
@@ -47,6 +49,7 @@ export const PATCH = handler<Ctx>(async (req, { params }) => {
   if (data.author !== undefined) book.author = data.author;
   if (data.description !== undefined) book.description = data.description;
   if (data.category !== undefined) book.category = data.category;
+  if (data.language !== undefined) book.language = data.language;
 
   if (data.chapterTitles) {
     const chapters = chaptersOf(book.toObject());

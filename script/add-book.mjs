@@ -1,10 +1,10 @@
 // Upload one single-file book from the command line. For several chapters, use the /admin page.
 // API_URL=http://localhost:3000 ADMIN_EMAIL=you@x.com ADMIN_PASSWORD=... \
-// node scripts/add-book.mjs audio.mp3 cover.jpg "Title" "Author" [category]
+// node scripts/add-book.mjs audio.mp3 cover.jpg "Title" "Author" [category] [language code: ne, en, hi, mai, bho, other]
 import { readFile } from "node:fs/promises";
 import { extname } from "node:path";
 
-const [audioPath, coverPath, title, author, category = "General"] = process.argv.slice(2);
+const [audioPath, coverPath, title, author, category = "General", language = "ne"] = process.argv.slice(2);
 const { API_URL = "http://localhost:3000", ADMIN_EMAIL, ADMIN_PASSWORD } = process.env;
 if (!author || !ADMIN_EMAIL || !ADMIN_PASSWORD) {
   console.error('Usage: node scripts/add-book.mjs <audio> <cover> "Title" "Author" [category]');
@@ -45,6 +45,6 @@ async function upload(kind, path) {
 const audioKey = await upload("audio", audioPath);
 const coverKey = await upload("cover", coverPath);
 const { book } = await api("/admin/books", {
-  title, author, category, coverKey, chapters: [{ title, durationSec, audioKey }],
+  title, author, category, language, coverKey, chapters: [{ title, durationSec, audioKey }],
 });
 console.log("Added:", book.id, book.title);

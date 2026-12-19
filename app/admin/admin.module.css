@@ -39,3 +39,4 @@
 .edit input, .edit textarea { font: inherit; color: inherit; background: #fff; border: 1px solid #d4d4d8; border-radius: 8px; padding: 8px 10px; }
 .small { width: 80px; height: 80px; border-radius: 8px; object-fit: cover; }
 .page button.plain:disabled { opacity: 0.35; }
+.page select { font: inherit; color: inherit; background: #fff; border: 1px solid #d4d4d8; border-radius: 8px; padding: 9px 10px; }

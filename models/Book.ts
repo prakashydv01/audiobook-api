@@ -1,4 +1,5 @@
 import { Schema, model, models, type Model, type Types } from "mongoose";
+import { LANGUAGE_CODES } from "@/lib/languages";
 
 export interface ChapterDoc {
   title: string;
@@ -13,6 +14,7 @@ export interface BookDoc {
   author: string;
   description: string;
   category: string;
+  language?: string; // "" or missing: not set yet
   durationSec: number; // total of all chapters
   sizeBytes: number; // total of all chapters
   coverBytes: number;
@@ -37,6 +39,7 @@ const schema = new Schema<BookDoc>(
     author: { type: String, required: true },
     description: { type: String, default: "" },
     category: { type: String, default: "General", index: true },
+    language: { type: String, enum: [...LANGUAGE_CODES, ""], default: "", index: true },
     durationSec: { type: Number, required: true },
     sizeBytes: { type: Number, required: true },
     coverBytes: { type: Number, default: 0 },
