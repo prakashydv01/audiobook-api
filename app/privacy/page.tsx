@@ -27,7 +27,7 @@ export default function Privacy() {
 
         <h2>Why we use it</h2>
         <ul>
-          <li>To create your account and keep you logged in.</li>
+          <li>To create your account, check that the email address is yours with a one-time code, and keep you logged in.</li>
           <li>To remember where you stopped, and to show your favorites, bookmarks and history on every phone you log in on.</li>
           <li>To send notifications about new releases, only if you allow them. You can turn them off in the app (Profile) or in your phone settings.</li>
           <li>To protect the service from abuse.</li>
@@ -41,7 +41,7 @@ export default function Privacy() {
           <li>Tigris, which stores the audio files and covers. It does not receive your personal data.</li>
           <li>Vercel, which hosts our servers.</li>
           <li>Expo and Google (Firebase Cloud Messaging), which deliver notifications to your phone.</li>
-          <li>Resend, which sends the email with your password reset code, if you use that feature.</li>
+          <li>Resend, which sends the emails with your sign-up verification code and, if you use that feature, your password reset code.</li>
         </ul>
 
         <h2>How long we keep it</h2>
